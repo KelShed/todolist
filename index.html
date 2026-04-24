@@ -1,0 +1,360 @@
+<!-- To-Do List -->
+
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+        background-size: 220% 220%;
+        animation: moveBackground 12s ease-in-out infinite;
+        font-family: 'Cherry Bomb One', cursive;
+        text-align: center;
+        padding: 20px;
+        min-height: 100vh;
+    }
+
+    @keyframes moveBackground {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    #taskInput {
+        width: 280px;
+        padding: 12px 15px;
+        font-size: 16px;
+        border: 2px solid #d4a574;
+        border-radius: 8px;
+        margin-right: 10px;
+        background-color: #fffef0;
+        font-family: 'Cherry Bomb One', cursive;
+    }
+
+    #taskInput:focus {
+        outline: none;
+        border-color: #f39c12;
+        box-shadow: 0 0 8px rgba(243, 156, 18, 0.3);
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background-color: #f39c12;
+        color: white;
+        cursor: pointer;
+        height: 47px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #e67e22;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    ul {
+        list-style: none;
+        padding: 30px 25px;
+        margin-top: 30px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 420px;
+        background-color: #fffef0;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 3px dashed #d4a574;
+    }
+
+    li {
+        list-style-type: none;
+        padding: 18px 15px;
+        margin: 0;
+        border-bottom: 2px dashed #e8d4b8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: fadeIn 1s ease;
+        gap: 12px;
+    }
+
+    li:last-child {
+        border-bottom: none;
+    }
+
+    li input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        accent-color: #f39c12;
+        flex-shrink: 0;
+        align-self: center;
+        transform: translateY(1px);
+    }
+
+    .task-text {
+        flex: 1;
+        text-align: left;
+        font-size: 23px;
+        color: #2c3e50;
+        font-weight: 300;
+        cursor: pointer;
+        word-break: break-word;
+        line-height: 1.2;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+
+    .removing {
+        animation: fadeOut 0.3s ease forwards;
+    }
+
+    .done {
+        text-decoration: line-through;
+        color: #888;
+    }
+
+    .done .task-text {
+        text-decoration: line-through;
+        color: #95a5a6;
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .btn {
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-size: 18px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        padding: 0;
+    }
+
+    .delete {
+        background-color: #ffcccc;
+        color: #e74c3c;
+    }
+
+    .delete:hover {
+        background-color: #e74c3c;
+        color: white;
+        transform: scale(1.15);
+    }
+
+    .edit {
+        background-color: #cce5ff;
+        color: #3498db;
+    }
+
+    .edit:hover {
+        background-color: #3498db;
+        color: white;
+        transform: scale(1.15);
+    }
+
+    #counter {
+        margin-top: 25px;
+        font-size: 20px;
+        color: #2c3e50;
+        font-weight: 100;
+        padding: 15px;
+        background-color: #fff9e6;
+        border-radius: 8px;
+        border: 2px solid #d4a574;
+    }
+
+    .container {
+        background: none;
+        border: none;
+        border-radius: 0;
+        padding: 20px;
+        max-width: 550px;
+        margin: 0 auto;
+        box-shadow: none;
+    }
+
+    h1 {
+        color: #2c3e50;
+        margin-bottom: 25px;
+        font-size: 42px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        <input type="text" id="taskInput" placeholder="Pridaj si task co chces spravit">
+        <button id="addBtn">Pridať</button>
+        <ul id="taskList"></ul>
+        <div id="counter">Splnené: 0</div>
+    </div>
+
+    <script>
+        const Input = document.getElementById('taskInput');
+        const addBtn = document.getElementById('addBtn');
+        const list = document.getElementById('taskList');
+        const counter = document.getElementById('counter');
+
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        function updateCounter() {
+            const doneCount = tasks.filter(task => task.done).length;
+            counter.textContent = 'Splnené: ' + doneCount;
+        }
+
+        function renderTasks() {
+            list.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const li = document.createElement("li");
+                li.className = task.done ? 'done' : '';
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.done;
+                checkbox.addEventListener('change', () => {
+                    task.done = checkbox.checked;
+                    saveTasks();
+                    renderTasks();
+                    updateCounter();
+                });
+
+                const taskText = document.createElement("span");
+                taskText.className = "task-text";
+                taskText.textContent = task.text;
+                taskText.addEventListener('click', () => {
+                    checkbox.checked = !checkbox.checked;
+                    task.done = checkbox.checked;
+                    saveTasks();
+                    renderTasks();
+                    updateCounter();
+                });
+
+                const btnContainer = document.createElement('div');
+                btnContainer.className = 'btn-container';
+
+                const editBtn = document.createElement('button');
+                editBtn.textContent = '✏️';
+                editBtn.className = 'btn edit';
+                editBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const newText = prompt('Uprav svoj task:', task.text);
+                    if (newText) {
+                        task.text = newText;
+                        saveTasks();
+                        renderTasks();
+                    }
+                });
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = '🗑️';
+                deleteBtn.className = 'btn delete';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    li.classList.add('removing');
+                    setTimeout(() => {
+                        tasks.splice(index, 1);
+                        saveTasks();
+                        renderTasks();
+                        updateCounter();
+                    }, 300);
+                });
+
+                btnContainer.appendChild(editBtn);
+                btnContainer.appendChild(deleteBtn);
+
+                li.appendChild(checkbox);
+                li.appendChild(taskText);
+                li.appendChild(btnContainer);
+                list.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            const taskText = Input.value.trim();
+            if (taskText) {
+                tasks.push({ text: taskText, done: false });
+                Input.value = '';
+                saveTasks();
+                renderTasks();
+                updateCounter();
+            }
+        }
+
+        addBtn.addEventListener('click', addTask);
+        Input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        renderTasks();
+        updateCounter();
+    </script>
+</body>
+
+
+
+</html>
